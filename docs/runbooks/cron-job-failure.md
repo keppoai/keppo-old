@@ -9,7 +9,7 @@
 ## Diagnosis
 
 1. Inspect `/health/deep` response and identify failing job names.
-2. Query cron heartbeat state (`lastSuccessAt`, `lastFailureAt`, `consecutiveFailures`).
+2. Query cron heartbeat state (`last_success_at`, `last_failure_at`, `consecutive_failures`).
 3. Check Convex/API logs for the first failure stack trace.
 4. Confirm dependencies used by cron jobs (queue, Convex connectivity, provider endpoints) are healthy.
 

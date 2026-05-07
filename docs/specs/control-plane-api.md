@@ -111,7 +111,7 @@ The control-plane HTTP surface now runs through the unified TanStack Start runti
 - Billing AI-credit checkout endpoint validates `packageIndex`, resolves org scope from authenticated session, and stamps org/credit metadata for webhook fulfillment.
 - Stripe billing webhook endpoint uses `stripe-signature` verification with `STRIPE_BILLING_WEBHOOK_SECRET` before any subscription mutations (falling back to legacy `STRIPE_WEBHOOK_SECRET` only when the split secret is unset).
 - Stripe billing webhooks are edge-deduped via API dedupe keys (`scope=webhook_delivery`) so repeated `event.id` deliveries are idempotent.
-- Billing webhook lifecycle events (`checkout.session.completed`, `customer.subscription.updated|deleted`, `invoice.payment_failed|paid`) are reconciled into Convex `subscriptions` + `orgs.subscription_tier`.
+- Billing webhook lifecycle events (`checkout.session.completed`, `customer.subscription.updated|deleted`, `invoice.payment_failed|paid`) are reconciled into Convex `subscriptions`.
 - Billing webhook `checkout.session.completed` events with credit metadata fulfill one-time AI-credit purchases via `ai_credits:addPurchasedCredits`.
 - Billing webhook lifecycle events emit notification events for `subscription_past_due` and `subscription_downgraded`.
 - Push subscription route requires authenticated session identity and registers endpoints using session-derived org/user values.
