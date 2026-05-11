@@ -7,7 +7,6 @@ This document defines the naming scheme for GitHub issue and pull request labels
 - `/...` means a human-applied trigger label that starts automation.
 - `?agent:...` means a human-applied routing label that selects which agent should run.
 - `<workflow>:pending|done|failed` means a workflow-owned status label.
-- `needs-human:*` means automation stopped and a maintainer needs to intervene.
 - Safety labels may use a standalone descriptive name when they are not part of a broader workflow-state family.
 
 ## Current Scheme
@@ -44,11 +43,6 @@ This document defines the naming scheme for GitHub issue and pull request labels
 
 - `sync-pr:pending`
 - `sync-pr:failed`
-
-### Human-attention labels
-
-- `needs-human:review-issue`
-- `needs-human:final-check`
 
 ## Notes
 
