@@ -105,7 +105,7 @@
 
 - Code Mode execution runs in sandbox providers:
   - local/e2e default: Docker container sandbox (`docker` mode).
-  - production target: Vercel sandbox provider (`vercel` mode).
+  - production targets: Vercel sandbox provider (`vercel` mode) or Unikraft sandbox provider (`unikraft` mode).
 - `search_tools` fails closed to tools that are actually usable in the current workspace: built-in providers must be both enabled and connected, while custom MCP tools must remain workspace-enabled.
 - Vercel sandbox execution is created with `runtime: node24` and `networkPolicy: "deny-all"` for fail-closed outbound network access.
 - Host/tool communication in `vercel` mode uses a structured stdout request marker + host-written response files under `/tmp`, so provider tool calls never execute directly inside the microVM.

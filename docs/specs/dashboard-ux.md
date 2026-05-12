@@ -62,7 +62,7 @@
 - Dashboard helpers that decode archived logs, persisted JSON blobs, or structured backend errors must use the shared JSON parse helpers so malformed payloads degrade to safe fallback UI instead of ad hoc casts.
 - Dashboard integrations list/detail surfaces must render provider deprecation notifications automatically when provider catalog entries include `deprecation` metadata.
 - Connect/disconnect/test/register operations through Convex-first APIs.
-- OAuth initiation for Google, Stripe, and GitHub goes through API edge routes (`/oauth/integrations/{provider}/connect`), then callback returns to dashboard.
+- OAuth initiation for all providers (Google, Stripe, GitHub, Notion, Slack, Reddit, X) goes through API edge routes (`/oauth/integrations/{provider}/connect`), then callback returns to dashboard.
 - Individual provider detail page at `/:orgSlug/:workspaceSlug/integrations/$provider` exposes provider context and test action tooling.
 - Integration detail routes enforce canonical provider IDs (`/:orgSlug/:workspaceSlug/integrations/google`, not `/:orgSlug/:workspaceSlug/integrations/gmail`).
 - Integration detail route errors must distinguish non-canonical aliases (show canonical replacement) from unsupported providers.
@@ -361,6 +361,7 @@ Generic visual, interaction, and accessibility rules live in `docs/rules/ux.md`.
 - Admin sidebar sections are:
   - `Overview` (`/admin`)
   - `Feature Flags` (`/admin/flags`)
+  - `Invite Codes` (`/admin/invite-codes`)
   - `System Health` (`/admin/health`)
   - `Usage` (`/admin/usage`)
   - `Abuse` (`/admin/abuse`)
