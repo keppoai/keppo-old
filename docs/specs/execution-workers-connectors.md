@@ -86,6 +86,7 @@ These guarantees are unchanged by the queue migration; only execution transport 
   - `POST /internal/automations/terminate`
   - `POST /internal/automations/log`
   - `POST /internal/automations/trace`
+  - `POST /internal/automations/session-artifact`
   - `POST /internal/automations/complete`
 - `POST /internal/automations/dispatch` requires both the internal bearer secret and a scheduler-minted single-use `dispatch_token` bound to the targeted `automation_run_id`; the runtime must reject requests that cannot claim that short-lived per-run token before decrypting org-scoped AI credentials, claims become invalid once the run leaves `pending`, and scheduler retries must reuse the exact recent in-flight token for a pending run rather than replacing or recomputing it. If a reused claim later returns `404 run_not_found`, the scheduler must retry with a fresh claim instead of leaving the run pending indefinitely.
 - Sandbox provider interface is environment-switched (`docker` for local, `vercel` or `unikraft` for production-tier deployments) with contract:
@@ -135,6 +136,7 @@ These guarantees are unchanged by the queue migration; only execution transport 
   - sandboxed OpenAI automation runs execute a repo-owned `openai-agents-js` runner over the HTTP Responses transport, not `codex exec`.
   - `/internal/automations/log` appends bounded log lines through `automation_runs:appendAutomationRunLog`; the runner sends explicit `event_type` and `event_data` metadata for the existing structured event types (`system`, `thinking`, `tool_call`, `output`, `error`) and the server keeps the old line-classification path only as a legacy fallback. When a callback sends more than the current 200-line cap, the route still ingests the bounded subset but returns `truncated: true` plus `total_line_count` and logs a structured warning with the run id and dropped-line count so truncation is never silent.
   - `/internal/automations/trace` accepts a signed run-scoped payload that records `trace_id`, `group_id`, `workflow_name`, `last_response_id`, and trace export status on `automation_runs`, plus a short system/error log line describing the export result.
+  - `/internal/automations/session-artifact` accepts a signed run-scoped payload with `relative_path` and `content_base64` and stores it as a session trace artifact on the automation run via `automation_runs:storeAutomationRunSessionTrace`.
   - `/internal/automations/complete` transitions run to terminal state via `automation_runs:updateAutomationRunStatus`, retries transient persistence failures with exponential backoff before surfacing a typed `complete_failed` response, and logs the failed terminal write with the run id and intended terminal status when retries are exhausted.
   - automation-backed MCP sessions expose three internal tools unavailable to normal MCP clients: `record_outcome`, `add_memory`, and `edit_memory`.
   - `add_memory` appends durable context onto the owning automation's shared memory string and fails once the automation would exceed `20,000` characters, with guidance to remove or compact older content first.
