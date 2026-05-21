@@ -32,7 +32,7 @@ Both Claude and Codex reviews emit a structured `**Recommendation:**` line in th
 | `auto-fix`     | All HIGH issues are mechanical — an agent can fix them. |
 | `human-review` | At least one HIGH issue requires human judgment.        |
 
-These are informational signals that Claude reads when making its decision. If missing (e.g. old prompt format), `validate-review.mjs` injects a `**Recommendation: human-review (default)**` fallback.
+These are informational signals that Claude reads when making its decision. If missing (e.g. old prompt format), `validate-review.mjs` internally defaults to `human-review` for validation purposes.
 
 ## Inputs
 
@@ -162,8 +162,7 @@ The watcher skips evaluation when:
 - PR already has a terminal label (`pr=ready-to-merge`, `pr=needs-human-review`, `pr=max-auto-fix`)
 - `/fix-pr` or `fix-pr:pending` is active (let the current fix cycle finish)
 - The sibling workflow (PR Review or CI) hasn't completed for this SHA yet
-- PR author is not in the trusted allowlist
-- No review comments with a valid `**Recommendation:**` line are found
+- No review comments from `keppo-bot` with Claude or Codex HTML markers are found
 
 ## Relationship to Other Workflows
 
