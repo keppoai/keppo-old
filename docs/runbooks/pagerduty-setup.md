@@ -54,7 +54,7 @@ This prevents alert storms and supports automatic resolve when health recovers.
 
 - Missing incidents:
   - Verify `PAGERDUTY_ROUTING_KEY` exists in API env.
-  - Check API logs for `health.deep.pagerduty_notify_failed`.
+  - Check DLQ for `pagerduty.health.subsystem.*`, `pagerduty.cron.*`, or `pagerduty.circuit_breakers.multiple_open` task labels.
 - Repeated incidents:
   - Confirm dedup keys are stable and no middleware rewrites route behavior.
 - Alerts not resolving:
