@@ -58,7 +58,7 @@
   - `packages/shared/src/provider-sdk/base-sdk.ts` centralizes provider SDK call-log capture for real clients.
   - `packages/shared/src/provider-sdk/base-fake-client.ts` centralizes fake-client namespace state lifecycle, reset semantics, and call-log capture for deterministic fakes.
   - Provider modules keep ownership of provider-specific policies, dispatch payload shaping, request normalization, and fixture seeding; Stripe is the reference migration onto the new bases.
-  - Provider entrypoints stay stable at `connector.ts`, `sdk.ts`, and `fake-client.ts`, but the large provider-specific implementations may live in adjacent runtime files (for example `connector-runtime.ts`, `sdk-runtime.ts`, `fake-client-runtime.ts`) so imports stay stable while the scanned entry files remain thin.
+  - Provider connector entrypoints stay stable at `connector.ts` (thin re-export) with the implementation in `connector-runtime.ts`. SDK and fake-client layers use `sdk-runtime.ts` and `fake-client-runtime.ts` (or `fake-client-adapter.ts`) directly as entrypoints under `packages/shared/src/provider-sdk/<provider>/`.
 - Enforce capability checks (`read`, `write`, `refresh_credentials`) before provider dispatch.
 - Validate queue/maintenance envelopes using shared boundary contracts before any execution.
 - Worker-side JSON payload decode should use the shared parse helpers plus worker schemas so scheduler, MCP, and cloud overlays fail closed on malformed stored payloads before connector execution starts.
