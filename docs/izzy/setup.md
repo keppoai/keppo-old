@@ -25,6 +25,7 @@ pnpm --filter @keppo/izzy dev        # start Izzy on :3201
 | `IZZY_TARGET_REPO_REF`       | No       | Default GitHub ref used when fetching repo context from GitHub (default `main`)                          |
 | `IZZY_BLOB_READ_WRITE_TOKEN` | No\*     | Vercel Blob token for public screenshot uploads. _Required only when Izzy image uploads are enabled._    |
 | `IZZY_BLOB_BASE_PATH`        | No       | Blob pathname prefix for uploaded images (default `izzy-issue-images`)                                   |
+| `IZZY_E2E_PREVIEW_LOGIN`    | No       | Local/test only. Enables an explicit preview identity for Playwright screenshots and local UI validation. |
 
 ## GitHub App requirements
 
