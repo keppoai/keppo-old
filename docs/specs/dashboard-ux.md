@@ -23,7 +23,7 @@
   - org settings pages live under `/:orgSlug/settings/...`
   - `/` redirects to the authenticated user's last-used workspace (or first workspace)
   - if an operator lands on a workspace-only route without a valid workspace slug (for example `/:orgSlug/approvals` or a stale `/:orgSlug/:workspaceSlug/...` link), the dashboard must recover to the preferred valid workspace and preserve the intended subpath instead of leaving the shell in a permanent switching state
-  - automation detail and run routes use the persisted automation slug path segment (`/:orgSlug/:workspaceSlug/automations/:automationSlug` and `.../runs/:runId`) even though Convex still keeps stable opaque automation IDs internally
+  - automation detail and run routes use the persisted automation slug as the path segment value (`/:orgSlug/:workspaceSlug/automations/$automationId` and `.../runs/$runId`) even though the route parameter is named `automationId`; Convex still keeps stable opaque automation IDs internally
 - No dashboard compatibility auth mode is retained.
 - The router is wrapped in a global React error boundary that renders a safe fallback (`Something went wrong`) with a reload action.
 - Global and route-level error surfaces must show operator-safe copy first and only expose short safe technical detail such as a stable error code, never raw backend exception strings or stack traces.
