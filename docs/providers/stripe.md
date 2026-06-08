@@ -55,7 +55,7 @@ Supported write modes:
 - `update_customer` — update customer details, manage tax IDs, delete discounts
 - `update_subscription` — update subscriptions, manage subscription items/schedules, delete discounts
 - `resume_subscription` — resume paused subscriptions
-- `invoice_actions` — send/void/pay/finalize invoices, create coupons/promotions/checkout sessions/setup intents, update charges
+- `invoice_actions` — create/send/void/pay/finalize/mark-uncollectible invoices, create coupons/promotions/checkout sessions/setup intents, update charges
 - `credit_notes` — create or void credit notes
 - `disputes` — update or close disputes
 - `portal_session` — create portal sessions

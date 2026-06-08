@@ -225,7 +225,7 @@ The safety layer that protects your business shouldn't be a black box. Read ever
 Run Keppo on your own infrastructure with Docker. Your data never leaves your servers.
 
 **🤝 Community-driven**
-Built in the open. Feature requests, bug reports, and PRs welcome.
+Built in the open. Feature requests and bug reports welcome.
 
 [CTA: Star on GitHub | View Source]
 
@@ -256,7 +256,7 @@ I made it open-source because trust has to be earned, not claimed. If we're goin
 **$0 / month**
 Everything you need to start automating.
 
-- 3 automations
+- 2 automations
 - All integrations
 - Manual approvals
 - CEL rules engine
@@ -265,31 +265,28 @@ Everything you need to start automating.
 
 [Get Started]
 
-### Pro
-**$29 / month** [POPULAR badge]
-For teams that run on autopilot.
+### Starter
+**$25 / month**
+For individuals who want more automations and AI credits.
 
-- Unlimited automations
+- 5 automations per workspace
+- 100 bundled AI credits per billing cycle
 - AI-powered rule authoring
-- Rule impact simulation
-- Priority sandbox execution
 - Email + Slack notifications
-- Team members (up to 10)
 
 [Start Free Trial]
 
-### Business
-**$99 / month**
-For growing teams with bigger needs.
+### Pro
+**$75 / month** [POPULAR badge]
+For teams that run on autopilot.
 
-- Everything in Pro
-- Unlimited team members
-- Advanced analytics
-- SIEM export
-- SSO
-- Priority support
+- 25 automations per workspace
+- 300 bundled AI credits per billing cycle
+- Everything in Starter
+- Priority sandbox execution
+- Team members (up to 10)
 
-[Contact Us]
+[Start Free Trial]
 
 ---
 
