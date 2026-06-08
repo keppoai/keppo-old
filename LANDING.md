@@ -298,7 +298,7 @@ For teams that run on autopilot.
 Keppo runs AI-powered automations across your business tools — Slack, Stripe, Gmail, GitHub, Notion, and more. The difference from other automation tools: every action that changes something in the real world (sending an email, issuing a refund, posting a message) goes through an approval step first. You decide what's safe to auto-approve and what needs a human eye.
 
 **Is it really free?**
-Yes. The free plan includes 3 automations with all integrations and the full approval engine. No credit card, no trial timer. You can also self-host the entire platform for free — it's open-source.
+Yes. The free plan includes 2 automations with all integrations and the full approval engine. No credit card, no trial timer. You can also self-host the entire platform for free — it's open-source.
 
 **How is this different from Zapier or Make?**
 Zapier and Make are workflow builders — you define every step manually. Keppo is AI-native: you describe what you want in plain English, and the AI figures out the steps. But unlike giving an AI agent free rein, Keppo puts a safety layer in between. You see every action before it happens, set rules for what's safe, and get a full audit trail of what happened and why.
