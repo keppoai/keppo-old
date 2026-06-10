@@ -46,5 +46,5 @@
 
 ## Validation
 
-- For UI changes, capture a screenshot artifact through E2E and run the `$design-critique` workflow before calling the work complete.
+- For UI changes, capture a screenshot artifact through E2E and run the `$design-critique` skill before calling the work complete.
 - For staged builders or other multi-step async flows, capture the screenshot from an in-progress or decision-heavy step (not only the empty state) so the critique covers hierarchy, expectation-setting, and transition quality.
