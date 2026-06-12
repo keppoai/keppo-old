@@ -39,6 +39,7 @@ Important routes:
   - `POST /api/oauth/integrations/:provider/connect`
   - `GET /oauth/integrations/:provider/callback`
   - `POST /webhooks/:provider`
+  - `GET /mcp/:workspaceId`
   - `POST /mcp/:workspaceId`
   - `DELETE /mcp/:workspaceId`
 - Internal (cron/queue):
