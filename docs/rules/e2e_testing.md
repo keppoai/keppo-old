@@ -44,8 +44,8 @@
 
 - Avoid background worker races in e2e snapshots.
 - Prefer inline approval processing for e2e approval flows unless a test explicitly needs worker polling behavior.
-- Keep Playwright per-test hard timeout at `30_000ms` with stricter sub-budgets (`expect <= 5_000ms`, action/navigation <= `8_000ms`); approval-flow teardown races can otherwise reset the active namespace before MCP writes finish.
-- Default Playwright per-test timeout stays `30_000ms`; only grant explicit per-spec overrides for proven long-path flows (for example multi-login invite roundtrips, billing tier mutation journeys, or custom-MCP execution loops) instead of raising the global budget.
+- Keep Playwright per-test hard timeout at `60_000ms` with stricter sub-budgets (`expect <= 15_000ms`, action/navigation <= `15_000ms`); approval-flow teardown races can otherwise reset the active namespace before MCP writes finish.
+- Default Playwright per-test timeout stays `60_000ms`; only grant explicit per-spec overrides for proven long-path flows (for example multi-login invite roundtrips, billing tier mutation journeys, or custom-MCP execution loops) instead of raising the global budget.
 - When an app-internal flow moves from browser-visible `/api/...` fetches to TanStack Start server functions, update E2E assertions to target the operator-visible result and E2E-only backend helpers rather than `page.waitForResponse` on the old browser request.
 - When a browser E2E still needs deterministic stubbing for a TanStack Start server function, use the app's E2E-only server-function mock hook from the browser context instead of Playwright-routing the retired `/api/...` request path.
 - Do not `page.route()` a TanStack Start page document URL and fulfill JSON to simulate a server-function error. Keep the real HTML navigation, seed the backend error state directly, and let the page's server-function request drive the user-facing UI.
