@@ -83,7 +83,7 @@ The completion request uses the same JSON shape after any `upload_required` file
   },
   "limits": {
     "max_files": 50,
-    "max_total_bytes": 52428800
+    "max_total_bytes": 104857600
   },
   "files": [
     {
