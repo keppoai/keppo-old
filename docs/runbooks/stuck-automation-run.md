@@ -4,7 +4,7 @@
 
 - Automation run remains `running` past expected inactivity timeout.
 - Dashboard shows no new run logs while status stays `running`.
-- Action queue drains but specific run never reaches `completed`/`failed`/`cancelled`.
+- Action queue drains but specific run never reaches `succeeded`/`failed`/`cancelled`/`timed_out`.
 
 ## Diagnosis
 
