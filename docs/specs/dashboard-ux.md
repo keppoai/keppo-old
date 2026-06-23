@@ -23,7 +23,7 @@
   - org settings pages live under `/:orgSlug/settings/...`
   - `/` redirects to the authenticated user's last-used workspace (or first workspace)
   - if an operator lands on a workspace-only route without a valid workspace slug (for example `/:orgSlug/approvals` or a stale `/:orgSlug/:workspaceSlug/...` link), the dashboard must recover to the preferred valid workspace and preserve the intended subpath instead of leaving the shell in a permanent switching state
-  - automation detail and run routes use the persisted automation slug path segment (`/:orgSlug/:workspaceSlug/automations/:automationSlug` and `.../runs/:runId`) even though Convex still keeps stable opaque automation IDs internally
+  - automation detail and run routes use the automation ID path segment (`/:orgSlug/:workspaceSlug/automations/:automationId` and `.../runs/:runId`); the resolver accepts both slugs and opaque IDs for URL stability
 - No dashboard compatibility auth mode is retained.
 - The router is wrapped in a global React error boundary that renders a safe fallback (`Something went wrong`) with a reload action.
 - Global and route-level error surfaces must show operator-safe copy first and only expose short safe technical detail such as a stable error code, never raw backend exception strings or stack traces.
@@ -101,7 +101,7 @@ Generic visual, interaction, and accessibility rules live in `docs/rules/ux.md`.
     - `enabled` switch.
   - bulk configuration actions (risk/approval/enabled defaults).
   - destructive delete flow with confirmation.
-- Sidebar navigation includes `Custom Servers` entry with connected-server count badge.
+- Sidebar navigation includes `Custom Integrations` entry with connected-server count badge.
 - Sidebar organization links are grouped under a compact disclosure instead of four always-expanded top-level rows.
 
 ## Product behaviors that matter
@@ -312,9 +312,9 @@ Generic visual, interaction, and accessibility rules live in `docs/rules/ux.md`.
   - runs tab shows a conversation-style card list with status icon, trigger type, relative time, duration, and a short triage summary instead of only status plus timestamp; when a run has a recorded final outcome, each row also shows an explicit reported/fallback outcome badge and uses the recorded plain-text summary as the primary “what happened” line. Fallback badges must preserve success vs failure meaning instead of styling every inferred outcome as a failure. Clicking a run navigates to its detail route.
 - `/:orgSlug/:workspaceSlug/automations/$automationId/runs/$runId` route:
   - header bar with back button, status badge, trigger type, duration, run ID, cancel action, and an explicit recorded/fallback outcome badge when a final outcome exists.
-  - two tabs: `Chat` (default) and `Raw Logs`.
+  - two tabs: `Grouped timeline` (default) and `Raw logs`.
   - summary card distinguishes lifecycle state from final outcome: when the run has a recorded outcome, the card headline and summary text come from that outcome rather than generic status-only copy. The summary icon must stay aligned with the actual lifecycle state so pending/running/cancelled runs never render a success checkmark by default.
-  - Chat tab renders structured log events as styled bubbles:
+  - Grouped timeline tab renders structured log events as styled bubbles:
     - consecutive compatible events are grouped into a single bubble so live runs read as coherent sections instead of one-line fragments.
     - `system`: inline operational updates with info icon; adjacent status lines can collapse into one system block, but structured automation-outcome system events stay isolated and render as dedicated success/failure outcome cards.
     - `automation_config`: grouped runtime settings chips/cards for contiguous config lines, with collapsible raw object fallback for bundled config payloads.
@@ -326,13 +326,13 @@ Generic visual, interaction, and accessibility rules live in `docs/rules/ux.md`.
     - `error`: red-tinted bubble with alert icon and optional error code badge.
     - `raw`: monospace fallback for legacy runs without structured event data.
   - each bubble has an expandable debug section showing seq range, timestamps, and the raw lines absorbed into that grouped bubble.
-  - Raw Logs tab renders the original terminal-style log viewer for full unprocessed output.
+  - Raw logs tab renders the original terminal-style log viewer for full unprocessed output.
 - Structured log events:
   - `automation_run_logs` table includes optional `event_type` and `event_data` fields.
   - event types: `system`, `automation_config`, `thinking`, `tool_call`, `output`, `error`.
   - log ingestion classifies raw sandbox output into structured events via pattern matching plus Codex `--json` parsing, including verified `thread.started`, `item.started`, `item.completed`, and `turn.completed` records and Codex `mcp: keppo/search_tools started`, `mcp: keppo/search_tools (completed)`, `mcp: keppo/execute_code started`, and `mcp: keppo/execute_code (completed)` lifecycle lines.
   - when an automation-authenticated MCP request executes `search_tools` or `execute_code`, the MCP route also appends narrow structured `tool_call` logs with the actual request payload and result summary so grouped timeline cards can show operator-useful details even though raw Codex lifecycle lines do not contain them.
-  - legacy runs without event fields fall back to `raw` type rendering in the chat UI.
+  - legacy runs without event fields fall back to `raw` type rendering in the grouped timeline UI.
 - Log viewer behavior:
   - hot mode streams `automation_runs:getAutomationRunLogs` via Convex reactivity with optional scroll lock.
   - cold mode fetches archived blob from storage URL and renders decompressed lines.
@@ -361,6 +361,7 @@ Generic visual, interaction, and accessibility rules live in `docs/rules/ux.md`.
 - Admin sidebar sections are:
   - `Overview` (`/admin`)
   - `Feature Flags` (`/admin/flags`)
+  - `Invite Codes` (`/admin/invite-codes`)
   - `System Health` (`/admin/health`)
   - `Usage` (`/admin/usage`)
   - `Abuse` (`/admin/abuse`)
@@ -391,7 +392,7 @@ Generic visual, interaction, and accessibility rules live in `docs/rules/ux.md`.
 - The dashboard overview never invents activity data; its activity panel must derive from real audit events and fall back to an explicit empty state when there is no recent activity to chart.
 - The dashboard overview centers on truthful readiness: onboarding progress, pending approvals, provider readiness, active-automation coverage, and the next action the operator should take. It should not fall back to shallow org/workspace counters that imply precision without helping the user decide what to do next.
 - Workspace onboarding derives completion from backend state (`onboarding:getReadiness`) for connected integrations, workspace-enabled integrations, AI key presence, automation creation, and first-action activity; only the MCP-copy milestone remains client-derived because it reflects local operator setup.
-- The sidebar always exposes a `Setup Guide` affordance that re-opens the readiness checklist after dismissal instead of hiding onboarding permanently.
+- The sidebar exposes a readiness affordance that re-opens the onboarding checklist after dismissal instead of hiding onboarding permanently.
 - The dashboard home starts with action-oriented guidance: a `Needs attention` section for pending high-risk approvals, degraded integrations, recent failed runs, and expiring credentials, followed by contextual quick actions and an empty-workspace getting-started card when the workspace has no operational data yet.
 - Rules empty state must teach the operator what rules do, suggest a first concrete policy or approval pattern, and open directly into rule creation for managers.
 - The settings surface is tabbed into `Account`, `Appearance`, `Notifications`, and `AI Configuration`, and theme selection is available inline instead of only via the global header toggle.

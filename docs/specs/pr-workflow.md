@@ -16,7 +16,7 @@ The watcher uses a **two-pass** architecture:
 
 1. **Pass 1 (deterministic):** `collect.mjs` collects all PR signals via GitHub APIs and handles clear-cut cases (draft, closed, terminal label already applied, fix-pr:failed, max attempts). For anything requiring judgment, it writes a context file and exits with `action=needs-evaluation`.
 
-2. **Claude evaluation:** The workflow invokes Claude (via `claude-code-action`) with the context file. Claude reads the full review comments, CI status, and unresolved thread content, then classifies severity and decides the action. Claude is the **sole decision-maker** — there is no heuristic or regex-based parsing.
+2. **Claude evaluation:** The workflow invokes Claude Code CLI directly (not `claude-code-action`) with the context file. Claude reads the full review comments, CI status, and unresolved thread content, then classifies severity and decides the action. Claude is the **sole decision-maker** — there is no heuristic or regex-based parsing.
 
 3. **Pass 2 (deterministic):** `apply-decision.mjs` reads Claude's decision file, validates it against an allowlist of actions/labels, and outputs the final action/label.
 
@@ -170,7 +170,7 @@ The watcher skips evaluation when:
 | Workflow               | Role                                                                                                                                                      |
 | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `pr-review.yml`        | Runs Claude + Codex reviews, validates and posts the load-bearing summary comment, and separately validates/posts inline review comments for actionable findings. Inline-comment validation, token minting, and posting are additive and must not block the summary comment that `pr-watcher` reads. |
-| `ci-pr.yml`            | Runs lint, typecheck, build, E2E tests                                                                                                                    |
+| `ci-pr.yml`            | Runs typecheck, build, security checks, E2E tests                                                                                                         |
 | `pr-watcher.yml`       | Reads review comments + CI status, applies terminal labels or `/fix-pr`                                                                                   |
 | `fix-pr.yml`           | Triggered by `/fix-pr` label, runs agent to fix PR-related issues and notes clearly unrelated E2E failures in the summary comment instead of chasing them |
 | `label-rebase-prs.yml` | Labels PRs with merge conflicts for rebase                                                                                                                |
