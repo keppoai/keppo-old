@@ -35,7 +35,6 @@
 - Primary high-traffic pages (dashboard overview, integrations, automations, approvals, audit) render skeleton loading states while Convex queries are unresolved.
 - Auth bootstrap and workspace switches preserve the authenticated shell chrome; the content area may transition into a structured loading state, but the sidebar and breadcrumb header should not blank or collapse away.
 - Workspace-route recovery is operator-visible rather than silent: stale or malformed workspace URLs resolve into a structured shell transition and then self-heal to a valid workspace route without dropping sidebar/header context.
-- Bundle analysis for route splits should compare the generated `artifacts/dashboard-bundle/` reports before and after major route-splitting changes.
 - `/`: overview
 - `/approvals`, `/rules`, `/integrations`, `/integrations/$provider`
 - `/automations`, `/automations/$automationId`, `/prompt-builder`
