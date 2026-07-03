@@ -16,7 +16,7 @@ The watcher uses a **two-pass** architecture:
 
 1. **Pass 1 (deterministic):** `collect.mjs` collects all PR signals via GitHub APIs and handles clear-cut cases (draft, closed, terminal label already applied, fix-pr:failed, max attempts). For anything requiring judgment, it writes a context file and exits with `action=needs-evaluation`.
 
-2. **Claude evaluation:** The workflow invokes Claude (via `claude-code-action`) with the context file. Claude reads the full review comments, CI status, and unresolved thread content, then classifies severity and decides the action. Claude is the **sole decision-maker** — there is no heuristic or regex-based parsing.
+2. **Claude evaluation:** The workflow invokes Claude (via `@anthropic-ai/claude-code` CLI) with the context file. Claude reads the full review comments, CI status, and unresolved thread content, then classifies severity and decides the action. Claude is the **sole decision-maker** — there is no heuristic or regex-based parsing.
 
 3. **Pass 2 (deterministic):** `apply-decision.mjs` reads Claude's decision file, validates it against an allowlist of actions/labels, and outputs the final action/label.
 
@@ -32,7 +32,7 @@ Both Claude and Codex reviews emit a structured `**Recommendation:**` line in th
 | `auto-fix`     | All HIGH issues are mechanical — an agent can fix them. |
 | `human-review` | At least one HIGH issue requires human judgment.        |
 
-These are informational signals that Claude reads when making its decision. If missing (e.g. old prompt format), `validate-review.mjs` injects a `**Recommendation: human-review (default)**` fallback.
+These are informational signals that Claude reads when making its decision. If missing (e.g. old prompt format), `validate-review-summary.mjs` injects a `**Recommendation: human-review (default)**` fallback.
 
 ## Inputs
 
@@ -163,7 +163,7 @@ The watcher skips evaluation when:
 - `/fix-pr` or `fix-pr:pending` is active (let the current fix cycle finish)
 - The sibling workflow (PR Review or CI) hasn't completed for this SHA yet
 - PR author is not in the trusted allowlist
-- No review comments with a valid `**Recommendation:**` line are found
+- No review comments with a `<!-- pr-review:claude -->` or `<!-- pr-review:codex -->` marker are found from keppo-bot
 
 ## Relationship to Other Workflows
 
