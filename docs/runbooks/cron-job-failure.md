@@ -23,5 +23,5 @@
 ## Prevention
 
 - Keep cron heartbeat and `/health/deep` external uptime monitors enabled.
-- Alert on `consecutiveFailures > 3` and stale interval breaches.
+- Alert on `consecutiveFailures >= 3` and stale interval breaches.
 - Add regression tests for each cron handler failure mode discovered in incidents.

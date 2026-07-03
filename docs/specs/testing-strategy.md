@@ -9,8 +9,6 @@ This spec defines the canonical ownership of test layers. Operational commands, 
 - Local-Convex backend integration tests in `tests/local-convex/*`
 - Shared package and provider conformance coverage in `packages/shared` and `tests/provider-conformance/*`
 - Browser and cross-stack E2E in `tests/e2e/*`
-- Nightly real-provider integration coverage for selected connectors
-
 ## Ownership rules
 
 - Deterministic domain logic defaults to Vitest.
@@ -21,7 +19,7 @@ This spec defines the canonical ownership of test layers. Operational commands, 
 - Local-Convex suites own backend flows that need API + Convex + fake-gateway wiring but not a browser.
 - Provider behavior is covered first by shared conformance scenarios, then by targeted E2E only when UI or MCP transport behavior is part of the risk.
 - Playwright is reserved for cross-stack risks that genuinely need browser, API, Convex, auth, MCP, or sandbox wiring together.
-- Nightly suites, not PR-time suites, own real third-party provider verification.
+- Real third-party provider verification is deferred to targeted conformance suites, not embedded in PR-time coverage.
 
 ## Guardrails
 
