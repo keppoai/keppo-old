@@ -39,7 +39,7 @@ Keppo is multi-tenant by organization. Most tables are keyed by `org_id` or `wor
   5. Policy agent when `policy_mode = rules_plus_agent`
   6. Manual approval
 - `rules_first` still evaluates the policy agent for explanation, but it does not auto-approve or auto-deny.
-- Decision outcomes are `approve`, `deny`, or `pending`.
+- Approval decisions are `approve`, `reject`, or `abstain`.
 - Matched rule snapshots, policy traces, and final approval rows are persisted for auditability.
 
 ## Actions, approvals, and policy
@@ -80,7 +80,7 @@ Keppo is multi-tenant by organization. Most tables are keyed by `org_id` or `wor
 - `automations.memory` is reused across future runs of the same automation rather than versioned with config snapshots. Dispatch injects non-empty memory into the runtime-owned system prompt inside `<memory>...</memory>` so the runner can reuse durable context from prior runs.
 - `automation_config_versions` stores trigger, runner, model, prompt, and network settings, but not per-automation AI key mode; execution mode is derived from org billing and runtime availability at save/run time. When bundled gateway mode is enabled, clarifying questions, prompt generation, Mermaid regeneration, and automation runtime all meter against gateway spend and sync the derived remaining balance back into Convex. Without bundled gateway mode, prompt generation falls back to native fixed-credit deductions and runtime uses self-managed org keys.
 - `automation_config_versions.provider_trigger` stores the canonical provider trigger contract: `provider_id`, `trigger_key`, schema version, structured filter payload, delivery preferences, and the last known subscription health snapshot for that automation config.
-- `automation_trigger_events` stores normalized provider deliveries across both webhooks and polling with the same envelope shape: canonical `event_provider`, `trigger_key`, `delivery_mode`, provider event ids/types, match status, skip reason, and the config snapshot used for dispatch.
+- `automation_trigger_events` stores normalized provider deliveries across both webhooks and polling with the same envelope shape: canonical `event_provider`, `trigger_key`, `delivery_mode`, provider event ids/types, match status, `failure_reason`, and the config snapshot used for dispatch.
 - `code_mode_tool_index` stores the searchable tool index used by `search_tools` and `execute_code`.
 
 ## Billing, notifications, and operations
