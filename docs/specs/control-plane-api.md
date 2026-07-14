@@ -17,8 +17,8 @@ The control-plane HTTP surface now runs through the unified TanStack Start runti
 
 | Area                    | Routes                                                                                                                                                 |
 | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Maintenance and queue   | `POST /internal/cron/maintenance`, `POST /internal/queue/dispatch-approved-action`                                                                     |
-| Automation runtime      | `POST /internal/automations/dispatch`, `POST /internal/automations/terminate`, `POST /internal/automations/log`, `POST /internal/automations/complete` |
+| Maintenance and queue   | `GET|POST /internal/cron/maintenance`, `POST /internal/queue/dispatch-approved-action`                                                                              |
+| Automation runtime      | `POST /internal/automations/dispatch`, `POST /internal/automations/terminate`, `POST /internal/automations/log`, `POST /internal/automations/complete`, `POST /internal/automations/trace` |
 | Notifications           | `POST /internal/notifications/deliver`                                                                                                                 |
 | DLQ and operator health | `GET /internal/health/deep`, `GET /internal/dlq`, `POST /internal/dlq/:id/replay`, `POST /internal/dlq/:id/abandon`                                    |
 
