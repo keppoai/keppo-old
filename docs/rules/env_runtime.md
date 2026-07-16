@@ -51,7 +51,7 @@
 ## Secret handling
 
 - Keep committed `.env.dev`, `.env.staging`, and optional `.env.production` plus untracked `.env.local` `dotenvx`-compatible. Do not commit machine-local admin keys or runtime secrets in `.env.local`.
-- Shared `dotenvx` loaders must honor committed `.env.keys` values for `DOTENV_PRIVATE_KEY_DEV`, `DOTENV_PRIVATE_KEY_LOCAL`, and generic `DOTENV_PRIVATE_KEY`; CI/test flows must not rely on manual shell exports alone to decrypt committed env files such as `.env.dev`.
+- Shared `dotenvx` loaders must honor `.env.keys` values for `DOTENV_PRIVATE_KEY_DEV`, `DOTENV_PRIVATE_KEY_LOCAL`, and generic `DOTENV_PRIVATE_KEY`; CI/test flows must not rely on manual shell exports alone to decrypt committed env files such as `.env.dev`. `.env.keys` is gitignored and must be provided out-of-band.
 - CI workflows that run `dotenvx`-backed local/test harnesses must provide explicit test-safe values for required encrypted secrets (for example `BETTER_AUTH_SECRET`, callback/cron secrets, master key, provider client secrets, `OPENAI_API_KEY`) whenever the runner does not have access to `.env.keys`.
 - Shared `dotenvx` loaders must also preserve explicit caller-provided secret env vars after `dotenvx run`; encrypted `.env.dev` entries that cannot be decrypted in CI/test must not erase test-safe values already exported by the workflow or wrapper script.
 - Keep `BETTER_AUTH_SECRET` stable across local restarts unless you are intentionally resetting local auth state.
