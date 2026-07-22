@@ -10,8 +10,8 @@ Start-owned hosted entrypoints now include:
 - Internal maintenance cron route (`/internal/cron/maintenance`)
 - Internal approved-action dispatch route (`/internal/queue/dispatch-approved-action`)
 - Internal automation runtime routes (`/internal/automations/dispatch`, `/internal/automations/terminate`, `/internal/automations/log`, `/internal/automations/complete`)
-- Internal deep-health route (`/internal/health/deep`)
-- Internal DLQ routes (`/internal/dlq`, `/internal/dlq/:id/replay`, `/internal/dlq/:id/abandon`)
+- Deep-health route (`/api/health/deep`)
+- DLQ routes (`/api/health/dlq`, `/api/health/dlq/:id/replay`, `/api/health/dlq/:id/abandon`)
 
 Production maintenance scheduling runs in Convex. The API maintenance route is only an internal manual/operator hook.
 
@@ -27,7 +27,7 @@ Production maintenance scheduling runs in Convex. The API maintenance route is o
 - Dashboard requests are served from the same deployment origin through Vercel static hosting.
 - API requests default to same-origin `/api/*`.
 - [`apps/web/vercel.json`](../apps/web/vercel.json) applies the baseline browser-hardening headers to static responses.
-- [`apps/web/vercel.json`](../apps/web/vercel.json) keeps only `/health*` rewritten to `/api/health*` so the hosted readiness surface stays JSON-shaped. Root-path `/webhooks/*`, `/downloads/*`, `/mcp/*`, and `/internal/*` now reach the Start runtime directly, and unowned protocol paths fail closed with JSON `404 route_not_found`.
+- [`apps/web/vercel.json`](../apps/web/vercel.json) keeps only `/health*` rewritten to `/api/health*` so the hosted readiness surface stays JSON-shaped. Root-path `/webhooks/*`, `/mcp/*`, and `/internal/*` now reach the Start runtime directly, and unowned protocol paths fail closed with JSON `404 route_not_found`.
 - `VITE_API_BASE` is optional for hosted deploys. Keep it unset or set it to `/api`; only use a full URL for non-default self-hosted API routing.
 
 ## 3) Required env
@@ -48,11 +48,11 @@ Important routes:
   - `POST /internal/automations/terminate`
   - `POST /internal/automations/log`
   - `POST /internal/automations/complete`
-- Internal (operator health):
-  - `GET /internal/health/deep`
-  - `GET /internal/dlq`
-  - `POST /internal/dlq/:id/replay`
-  - `POST /internal/dlq/:id/abandon`
+- Operator health:
+  - `GET /api/health/deep`
+  - `GET /api/health/dlq`
+  - `POST /api/health/dlq/:id/replay`
+  - `POST /api/health/dlq/:id/abandon`
 
 Required env:
 
